@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>🟡 Pacman Arcade - Juego Retro</title>
+  <meta name="description" content="Juega al clásico Pacman en tu celular. Compite por los mejores puntajes.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg">
+  <meta name="theme-color" content="#0f0f23">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Fondo animado -->
+  <div class="bg-animation">
+    <div class="floating-dots"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div id="menu">
+    <div class="logo-container">
+      <div class="pac-icon">🟡</div>
+      <h1>PACMAN</h1>
+      <p class="subtitle">ARCADE CLASSIC</p>
+    </div>
+
+    <div id="leaderboard">
+      <div class="leaderboard-header">
+        <span class="trophy-icon">🏆</span>
+        <h2>Tabla de Líderes</h2>
+      </div>
+      <div id="topScores"></div>
+    </div>
+
+    <div class="login-section">
+      <div class="field-group">
+        <label for="username">
+          <span class="label-icon">👤</span>
+          Nombre del Jugador
+        </label>
+        <div class="input-wrapper">
+          <input id="username" type="text" placeholder="Escribe tu nombre..." maxlength="15" autocomplete="off">
+          <span class="input-glow"></span>
+        </div>
+      </div>
+
+      <button id="startBtn" class="start-button">
+        <span class="btn-icon">🎮</span>
+        <span class="btn-text">COMENZAR JUEGO</span>
+        <span class="btn-glow"></span>
+      </button>
+    </div>
+  </div>
+  <div id="gameWrapper" class="hidden">
+    <div id="gameInfo">
+      <span id="scoreDisplay">Puntos: 0</span>
+      <button id="backBtn">← Menú</button>
+    </div>
+    <canvas id="game" width="480" height="480"></canvas>
+    <div id="controls">
+      <div class="row">
+        <button class="ctrl" data-dir="up">▲</button>
+      </div>
+      <div class="row">
+        <button class="ctrl" data-dir="left">◀</button>
+        <button class="ctrl" data-dir="right">▶</button>
+      </div>
+      <div class="row">
+        <button class="ctrl" data-dir="down">▼</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js');
+      });
+    }
+  </script>
+  <script type="module" src="firebase-config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+
+</html>
